@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans text-ink-800 antialiased bg-white;
+  }
+  ::selection {
+    @apply bg-saffron-200 text-ink-900;
+  }
+}
+
+@layer utilities {
+  .container-px {
+    @apply px-5 sm:px-6 lg:px-8;
+  }
+  .container-max {
+    @apply mx-auto max-w-7xl container-px;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .grid-radial {
+    background-image: radial-gradient(circle at 1px 1px, rgba(16,30,48,0.06) 1px, transparent 0);
+    background-size: 28px 28px;
+  }
+}
