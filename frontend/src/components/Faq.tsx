@@ -19,14 +19,14 @@ export default function Faq() {
             />
             <div className="mt-7 space-y-3">
               <a
-                href="tel:9940170276"
+                href="tel:9884924504"
                 className="flex items-center gap-3 rounded-2xl border border-ink-100 bg-white p-4 shadow-soft transition-all hover:border-saffron-200 hover:shadow-lift"
               >
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-saffron-50 text-saffron-600">
                   <Phone className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="text-sm font-semibold text-ink-900">Call 9940170276</div>
+                  <div className="text-sm font-semibold text-ink-900">Call 9884924504</div>
                   <div className="text-xs text-ink-400">Mon–Sat, 9 AM to 8 PM IST</div>
                 </div>
               </a>

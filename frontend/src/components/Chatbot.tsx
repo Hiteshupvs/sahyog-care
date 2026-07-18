@@ -194,7 +194,7 @@ const [customer, setCustomer] = useState({
   try {
 
     const res = await axios.post(
-      "http://localhost:5000/register",
+      "https://sahyog-care.onrender.com/register",
       customer
     );
 
@@ -260,13 +260,13 @@ if (endWords.some(word => lower.includes(word))) {
   ]);
 
   if (customerId) {
-  axios.post("http://localhost:5000/message", {
+  axios.post("https://sahyog-care.onrender.com/message", {
     customer_id: customerId,
     sender: "user",
     message: trimmed,
   }).catch(console.error);
 
-  axios.post("http://localhost:5000/message", {
+  axios.post("https://sahyog-care.onrender.com/message", {
     customer_id: customerId,
     sender: "bot",
     message: "Thank you for contacting Sahyog Care. Our representative will contact you shortly. Have a great day!",
@@ -280,7 +280,7 @@ if (endWords.some(word => lower.includes(word))) {
     const userMsg: Msg = { id: idRef.current++, from: 'user', text: trimmed };
     setMessages((m) => [...m, userMsg]);
     if (customerId) {
-  axios.post("http://localhost:5000/message", {
+  axios.post("https://sahyog-care.onrender.com/message", {
     customer_id: customerId,
     sender: "user",
     message: trimmed,
@@ -300,7 +300,7 @@ if (endWords.some(word => lower.includes(word))) {
       setTyping(false);
       setMessages((m) => [...m, botMsg]);
       if (customerId) {
-  axios.post("http://localhost:5000/message", {
+  axios.post("https://sahyog-care.onrender.com/message", {
     customer_id: customerId,
     sender: "bot",
     message: botMsg.text,

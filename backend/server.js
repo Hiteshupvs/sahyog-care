@@ -199,13 +199,21 @@ app.get("/messages/:id", (req, res) => {
 
 //Start Server
 
+
 const PORT = process.env.PORT || 5000;
+
+// app.listen(PORT, () => {
+//   console.log("==================================");
+//   console.log(`🚀 Server Running`);
+//   console.log(`http://localhost:${PORT}`);
+//   console.log("==================================");
+// });
 
 app.listen(PORT, () => {
 
     console.log("==================================");
     console.log(`🚀 Server Running`);
-    console.log(`http://localhost:${PORT}`);
+    console.log(`https://sahyog-backend.onrender.com`);
     console.log("==================================");
 
 });
