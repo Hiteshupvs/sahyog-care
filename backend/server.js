@@ -1,4 +1,3 @@
-const excel = require("./excel");
 require("dotenv").config();
 
 const express = require("express");
