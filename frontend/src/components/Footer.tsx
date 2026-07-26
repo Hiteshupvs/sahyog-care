@@ -3,24 +3,49 @@ import { ShieldCheck, Phone, Mail,ArrowRight } from 'lucide-react';
 const columns = [
   {
     title: 'Plans',
-    links: ['Individual Health', 'Family Floater', 'Senior Citizen', 'Critical Illness', 'Maternity & Baby', 'Travel Insurance'],
-  },
+links: [
+      { label: "Individual Health", href: "#individual" },
+      { label: "Family Floater", href: "#family" },
+      { label: "Senior Citizen", href: "#senior" },
+      { label: "Critical Illness", href: "#critical" },
+      { label: "Maternity & Baby", href: "#maternity" },
+      { label: "Travel Insurance", href: "#travel" },  ],},
   {
     title: 'Members',
-    links: ['Log in', 'Track a claim', 'Find a hospital','Add a family member'],
-  },
-  {
-    title: 'Company',
-    links: ['About Sahyog', 'Our network', 'Careers'],
+    links: [
+      { label: "Log in", href: "#login" },
+      { label: "Track a claim", href: "#track-claim" },
+      { label: "Got a question", href: "#faq" },
+      { label: "Find a hospital", href: "#find-hospital" },
+      { label: "Add a family member", href: "#add-family" }
+    ],
   },
   {
     title: 'Support',
-    links: ['Contact us', 'Help centre','Privacy policy', 'Terms of use', 'Disclaimer'],
-  },
+    links: [
+      { label: "Contact us", href: "#contact" },
+      { label: "Help centre", href: "#faqs" },
+      { label: "Privacy policy", href: "#privacy" },
+      { label: "Terms of use", href: "#terms" },
+      { label: "Disclaimer", href: "#disclaimer" },
+      { label: "Grievance", href: "#grievance" }
+    ]
+  }
 ];
 
-export default function Footer({ onGetQuote }: { onGetQuote: () => void }) {
-  return (
+const footerLinks: Record<string, string> = {
+  "Privacy policy": "#privacy",
+  "Terms of use": "#terms",
+  "Disclaimer": "#disclaimer",
+  "Grievance": "#grievance"
+};
+export default function Footer({
+  onGetQuote,
+  onLogin,
+}: {
+  onGetQuote: () => void;
+  onLogin: () => void;
+}) {  return (
     <footer id="member" className="relative bg-ink-900 text-ink-200">
       {/* CTA band */}
       <div className="border-b border-white/10">
@@ -51,6 +76,10 @@ export default function Footer({ onGetQuote }: { onGetQuote: () => void }) {
           </div>
         </div>
       </div>
+<section id="privacy"></section>
+<section id="terms"></section>
+<section id="disclaimer"></section>
+<section id="grievance"></section>
 
       {/* Main footer */}
       <div className="container-max grid gap-10 py-14 lg:grid-cols-[1.2fr_2.8fr] lg:py-16">
@@ -74,6 +103,7 @@ export default function Footer({ onGetQuote }: { onGetQuote: () => void }) {
             Sahyog Care Insurance is a registered health insurer under the IRDAI. We're on a mission
             to make health insurance simple, human and trustworthy for every Indian family.
           </p>
+          <section id="contact" className="scroll-mt-24 py-20"></section>
           <div className="mt-6 space-y-2.5 text-sm">
             <div className="flex items-center gap-3">
               <Mail className="h-4 w-4 text-teal-400" />
@@ -82,6 +112,7 @@ export default function Footer({ onGetQuote }: { onGetQuote: () => void }) {
             <div className="flex items-center gap-3">
               <Phone className="h-4 w-4 text-teal-400" />
               9884924504 (Toll-free)
+              
             </div>
           </div>
         </div>
@@ -92,10 +123,39 @@ export default function Footer({ onGetQuote }: { onGetQuote: () => void }) {
               <h4 className="text-xs font-bold uppercase tracking-[0.16em] text-white">{col.title}</h4>
               <ul className="mt-4 space-y-2.5">
                 {col.links.map((l) => (
-                  <li key={l}>
-                    <a href="#" className="text-sm text-ink-300 transition-colors hover:text-saffron-400">
-                      {l}
-                    </a>
+                  <li key={l.label}>
+{l.label === "Log in" ? (
+  <button
+    onClick={onLogin}
+    className="text-sm text-ink-300 transition-colors hover:text-saffron-400"
+  >
+    {l.label}
+  </button>
+) : l.label === "Track a claim" ? (
+  <a href="#claims" className="text-sm text-ink-300 hover:text-saffron-400">
+    {l.label}
+  </a>
+) : l.label === "Help centre" ? (
+  <a href="#faqs" className="text-sm text-ink-300 hover:text-saffron-400">
+    {l.label}
+  </a>
+): l.label === "Find a hospital" ? (
+  <a href="#network" className="text-sm text-ink-300 hover:text-saffron-400">
+    {l.label}
+  </a>
+) : l.label === "Got a question" ? (
+  <a href="#faqs" className="text-sm text-ink-300 hover:text-saffron-400">
+    {l.label}
+  </a>
+) : l.label === "Contact us" ? (
+  <a href="#contact" className="text-sm text-ink-300 hover:text-saffron-400">
+    {l.label}
+  </a>
+) : (
+  <a href={footerLinks[l.label] || "#"} className="text-sm text-ink-300 hover:text-saffron-400">
+    {l.label}
+  </a>
+                )}
                   </li>
                 ))}
               </ul>
@@ -108,14 +168,6 @@ export default function Footer({ onGetQuote }: { onGetQuote: () => void }) {
       <div className="border-t border-white/10">
         <div className="container-max flex flex-col items-start gap-4 py-6 text-xs text-ink-400 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-teal-400" />
-            IRDAI Reg. No. 1XX · UIN: SAHY/HLI/2024/01 · Valid till 31 Mar 2027
-          </div>
-          <div className="flex flex-wrap gap-x-4 gap-y-1">
-            <a href="#" className="hover:text-ink-200">Privacy</a>
-            <a href="#" className="hover:text-ink-200">Terms</a>
-            <a href="#" className="hover:text-ink-200">Disclaimer</a>
-            <a href="#" className="hover:text-ink-200">Grievance</a>
           </div>
         </div>
         <div className="container-max pb-6 text-[11px] leading-relaxed text-ink-500">

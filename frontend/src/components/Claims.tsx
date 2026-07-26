@@ -29,10 +29,11 @@ export default function Claims() {
     <section id="claims" className="relative py-20 lg:py-28">
       <div className="container-max">
         {/* Network */}
-        <div id="network" className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
+            <div id="network" className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
           <div>
             <SectionHeading
               align="left"
+              
               eyebrow="Network Hospitals"
               title={<>Cashless treatment, wherever you are.</>}
               subtitle="11,000+ empanelled hospitals across 800+ cities. Search by pincode to see partners near you."

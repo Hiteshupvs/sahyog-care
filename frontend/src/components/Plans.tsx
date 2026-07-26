@@ -18,6 +18,7 @@ export default function Plans({ onGetQuote }: { onGetQuote: (planId?: string) =>
             const Icon = plan.icon;
             return (
               <article
+                id={plan.id}
                 key={plan.id}
                 className={`group relative flex flex-col overflow-hidden rounded-3xl border bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift animate-fade-up ${
                   plan.popular ? 'border-saffron-300 shadow-soft' : 'border-ink-100 shadow-soft'

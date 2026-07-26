@@ -1,5 +1,4 @@
 require("dotenv").config();
-
 const express = require("express");
 const cors = require("cors");
 const db = require("./db");
@@ -43,12 +42,6 @@ app.post("/register", (req, res) => {
             success: true,
             customerId: result.insertId
         });
-        excel.saveCustomer({
-        id: result.insertId,
-        name,
-        age,
-        phone
-}).catch(console.error);
 
     });
 
@@ -68,12 +61,6 @@ app.post("/message", (req, res) => {
         INSERT INTO chat_messages(customer_id, sender, message)
         VALUES (?, ?, ?)
     `;
-
-    excel.saveMessage({
-        customer_id,
-        sender,
-        message
-    }).catch(console.error);
 
     db.query(sql,
         [customer_id, sender, message],
@@ -196,6 +183,37 @@ app.get("/messages/:id", (req, res) => {
 
 });
 
+const { getAccessToken } = require("./tcn");
+console.log("getAccessToken =", getAccessToken);
+
+
+app.get("/token-test", async (req, res) => {
+    console.log("TOKEN TEST HIT");
+
+    try {
+        const token = await getAccessToken();
+
+        console.log("TOKEN:", token);
+
+        res.json({
+            success: true,
+            token
+        });
+
+    } catch (err) {
+        console.log("ERROR:", err);
+
+        res.status(500).json({
+            success: false,
+            error: err.message
+        });
+    }
+});
+
+app.get("/test", (req, res) => {
+    res.send("TEST OK");
+});
+
 //Start Server
 
 
@@ -212,7 +230,13 @@ app.listen(PORT, () => {
 
     console.log("==================================");
     console.log(`🚀 Server Running`);
-    console.log(`https://sahyog-backend.onrender.com`);
+    console.log(`Server started on port ${PORT}`);    
     console.log("==================================");
 
 });
+
+console.log("========== TCN ==========");
+console.log(process.env.TCN_CLIENT_ID);
+console.log(process.env.TCN_BILLING_ID);
+console.log(process.env.MY_PHONE);
+console.log("=========================");

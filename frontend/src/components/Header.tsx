@@ -1,15 +1,26 @@
 import { useState, useEffect } from 'react';
-import { Phone, ChevronDown, Menu, X, ShieldCheck } from 'lucide-react';
+import { Phone, ChevronDown, Menu, X,LogOut } from 'lucide-react';
+import { type AppUser } from '../lib/Auth';
 
 const navLinks = [
-  { label: 'Home', href: '#home' },
+  { label: 'Home', href: '#top' },
   { label: 'Plans', href: '#plans' },
   { label: 'Why Sahyog', href: '#why' },
   { label: 'Claims', href: '#claims' },
   { label: 'FAQs', href: '#faqs' },
 ];
 
-export default function Header({ onGetQuote }: { onGetQuote: () => void }) {
+export default function Header({
+  onGetQuote,
+  onMemberLogin,
+  user,
+  onSignOut,
+}: {
+  onGetQuote: () => void;
+  onMemberLogin: () => void;
+  user: AppUser | null;
+  onSignOut: () => void;
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -28,9 +39,10 @@ export default function Header({ onGetQuote }: { onGetQuote: () => void }) {
           : 'bg-white/60 backdrop-blur-md'
       }`}
     >
+
       {/* Main nav */}
       <div className="container-max flex h-16 items-center justify-between gap-4 lg:h-20">
-        <a href="#home" className="flex items-center gap-2.5 shrink-0">
+        <a href="#top" className="flex items-center gap-2.5 shrink-0">
           <Logo />
           <div className="leading-tight">
             <div className="font-display text-lg font-semibold text-ink-900">Sahyog Care</div>
@@ -54,13 +66,32 @@ export default function Header({ onGetQuote }: { onGetQuote: () => void }) {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <a
-            href="#member"
-            className="hidden sm:inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold text-ink-700 transition-colors hover:bg-ink-50"
-          >
-            Member login
-            <ChevronDown className="h-3.5 w-3.5" />
-          </a>
+          {user ? (
+            <div className="hidden sm:flex items-center gap-2 rounded-xl border border-ink-100 bg-white px-2.5 py-1.5 shadow-soft">
+              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-saffron-500 to-rose-500 text-xs font-semibold text-white">
+                {user.email[0]?.toUpperCase()}
+              </div>
+              <div className="hidden md:block leading-tight">
+                <div className="max-w-[140px] truncate text-xs font-semibold text-ink-900">{user.email}</div>
+                <div className="text-[10px] text-ink-400">Member</div>
+              </div>
+              <button
+                onClick={onSignOut}
+                className="flex h-7 w-7 items-center justify-center rounded-lg text-ink-400 transition-colors hover:bg-ink-50 hover:text-rose-500"
+                aria-label="Sign out"
+              >
+                <LogOut className="h-4 w-4" />
+              </button>
+            </div>
+          ) : (
+            <button
+              onClick={onMemberLogin}
+              className="hidden sm:inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold text-ink-700 transition-colors hover:bg-ink-50"
+            >
+              Member login
+              <ChevronDown className="h-3.5 w-3.5" />
+            </button>
+          )}
           <button
             onClick={onGetQuote}
             className="hidden sm:inline-flex items-center rounded-xl bg-ink-900 px-4 py-2.5 text-sm font-semibold text-white shadow-soft transition-all hover:bg-ink-800 hover:shadow-lift active:scale-[0.98]"
@@ -92,9 +123,36 @@ export default function Header({ onGetQuote }: { onGetQuote: () => void }) {
               </a>
             ))}
             <div className="mt-2 flex flex-col gap-2 border-t border-ink-100 pt-3">
-              <a href="#member" className="rounded-lg px-3 py-2.5 text-sm font-semibold text-ink-700 hover:bg-ink-50">
-                Member login
-              </a>
+              {user ? (
+                <>
+                  <div className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-semibold text-ink-700">
+                    <div className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-saffron-500 to-rose-500 text-xs font-semibold text-white">
+                      {user.email[0]?.toUpperCase()}
+                    </div>
+                    <span className="truncate">{user.email}</span>
+                  </div>
+                  <button
+                    onClick={() => {
+                      setMobileOpen(false);
+                      onSignOut();
+                    }}
+                    className="flex items-center justify-center gap-2 rounded-xl border border-ink-200 px-4 py-3 text-sm font-semibold text-ink-700"
+                  >
+                    <LogOut className="h-4 w-4" />
+                    Sign out
+                  </button>
+                </>
+              ) : (
+                <button
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onMemberLogin();
+                  }}
+                  className="rounded-xl border border-ink-200 px-4 py-3 text-sm font-semibold text-ink-700"
+                >
+                  Member login
+                </button>
+              )}
               <button
                 onClick={() => {
                   setMobileOpen(false);
@@ -106,7 +164,7 @@ export default function Header({ onGetQuote }: { onGetQuote: () => void }) {
               </button>
               <a href="tel:18002004567" className="flex items-center justify-center gap-2 rounded-xl border border-ink-200 px-4 py-3 text-sm font-semibold text-ink-700">
                 <Phone className="h-4 w-4 text-saffron-600" />
-                1800-200-4567
+                9884924504
               </a>
             </div>
           </nav>

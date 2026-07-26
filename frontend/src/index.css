@@ -37,4 +37,7 @@
     background-image: radial-gradient(circle at 1px 1px, rgba(16,30,48,0.06) 1px, transparent 0);
     background-size: 28px 28px;
   }
+  html {
+  scroll-behavior: smooth;
+}
 }
