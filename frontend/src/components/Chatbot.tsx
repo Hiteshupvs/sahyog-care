@@ -80,7 +80,7 @@ const rules: Rule[] = [
   {
     match: ['cancel', 'refund', 'free look', 'money back'],
     reply:
-      "You can cancel anytime within the first 15 days for a full refund (free-look period). After that, premiums are refunded on a short-rate basis for the unused policy period. Just raise a cancellation request from the member portal or call 1800-200-4567.",
+      "You can cancel anytime within the first 15 days for a full refund (free-look period). After that, premiums are refunded on a short-rate basis for the unused policy period. Just raise a cancellation request from the member portal or call 9884924504.",
     options: ['Talk to a human', 'Renewal policy'],
   },
   {
@@ -98,7 +98,7 @@ const rules: Rule[] = [
   {
     match: ['human', 'agent', 'call', 'talk', 'representative', 'phone', 'speak'],
     reply:
-      "I'll connect you with a real person. Our care team is available Mon–Sat, 9 AM to 8 PM IST. You can:\n\n• Call 1800-200-4567 (toll-free)\n• Or leave your number and a care manager will call you back within 1 working day.",
+      "I'll connect you with a real person. Our care team is available Mon–Sat, 9 AM to 8 PM IST. You can:\n\n• Call 9884924504 (toll-free)\n• Or leave your number and a care manager will call you back within 1 working day.",
     options: ['Get a callback', 'Get a quote'],
   },
   {
@@ -557,7 +557,7 @@ if (endWords.some(word => lower.includes(word))) {
               </form>
 
               <p className="mt-2 text-center text-[11px] text-gray-400">
-                Powered by Sahyog Care · For emergencies call 1800-200-4567
+                Powered by Sahyog Care · For emergencies call 9884924504
               </p>
 
             </div>

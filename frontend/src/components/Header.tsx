@@ -162,7 +162,7 @@ export default function Header({
               >
                 Get a quote
               </button>
-              <a href="tel:18002004567" className="flex items-center justify-center gap-2 rounded-xl border border-ink-200 px-4 py-3 text-sm font-semibold text-ink-700">
+              <a href="tel:9884924504" className="flex items-center justify-center gap-2 rounded-xl border border-ink-200 px-4 py-3 text-sm font-semibold text-ink-700">
                 <Phone className="h-4 w-4 text-saffron-600" />
                 9884924504
               </a>

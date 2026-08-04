@@ -124,7 +124,7 @@ export const faqs: FaqItem[] = [
   },
   {
     q: 'How do I cancel my policy and get a refund?',
-    a: `You can cancel anytime within the first 15 days for a full refund (free-look period). After that, premiums are refunded on a short-rate basis for the unused policy period. Just raise a cancellation request from the member portal or call us on 1800-200-4567.`,
+    a: `You can cancel anytime within the first 15 days for a full refund (free-look period). After that, premiums are refunded on a short-rate basis for the unused policy period. Just raise a cancellation request from the member portal or call us on 9884924504.`,
   },
 ];
 
