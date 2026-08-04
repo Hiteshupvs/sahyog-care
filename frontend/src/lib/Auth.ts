@@ -40,11 +40,11 @@ export function signUp(name: string, email: string, password: string): AppUser {
   if (exists) throw new Error('An account with this email already exists. Try logging in.');
 
   const user: StoredUser = {
-    id: crypto.randomUUID(),
-    name,
-    email,
-    password,
-  };
+  id: Date.now().toString() + Math.random().toString(36).substring(2),
+  name,
+  email,
+  password,
+};
   users.push(user);
   writeUsers(users);
 
